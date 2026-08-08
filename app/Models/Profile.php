@@ -29,8 +29,14 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property-read int $xp
  * @property-read int $level
  * @property-read AuraTier $aura_tier
+ * @property-read int $total_aura
+ * @property-read int $measurements
+ * @property-read AuraTier|null $best_tier_id
+ * @property-read int $streak_days
+ * @property-read CarbonInterface|null $last_measure_date
  * @property-read SubscriptionTier $subscription_tier
  * @property-read CarbonInterface|null $subscription_expires_at
+ * @property-read string|null $revenuecat_app_user_id
  * @property-read CarbonInterface $created_at
  * @property-read CarbonInterface $updated_at
  * @property-read User $user
@@ -72,8 +78,14 @@ final class Profile extends Model
             'xp' => 'integer',
             'level' => 'integer',
             'aura_tier' => AuraTier::class,
+            'total_aura' => 'integer',
+            'measurements' => 'integer',
+            'best_tier_id' => AuraTier::class,
+            'streak_days' => 'integer',
+            'last_measure_date' => 'date',
             'subscription_tier' => SubscriptionTier::class,
             'subscription_expires_at' => 'datetime',
+            'revenuecat_app_user_id' => 'string',
             'created_at' => 'datetime',
             'updated_at' => 'datetime',
         ];

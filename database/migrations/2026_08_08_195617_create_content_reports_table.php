@@ -1,0 +1,28 @@
+<?php
+
+declare(strict_types=1);
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('content_reports', function (Blueprint $table): void {
+            $table->uuid('id')->primary();
+            $table->foreignUuid('reporter_id')->constrained('users')->cascadeOnDelete();
+            $table->foreignUuid('reported_user_id')->nullable()->constrained('users')->nullOnDelete();
+            $table->foreignUuid('analysis_id')->nullable()->constrained('video_analyses')->nullOnDelete();
+            $table->foreignUuid('comment_id')->nullable()->constrained('post_comments')->nullOnDelete();
+            $table->string('reason', 500);
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('content_reports');
+    }
+};

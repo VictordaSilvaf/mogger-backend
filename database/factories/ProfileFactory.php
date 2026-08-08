@@ -43,8 +43,14 @@ final class ProfileFactory extends Factory
             'xp' => 0,
             'level' => 1,
             'aura_tier' => AuraTier::Comum,
+            'total_aura' => 0,
+            'measurements' => 0,
+            'best_tier_id' => null,
+            'streak_days' => 0,
+            'last_measure_date' => null,
             'subscription_tier' => SubscriptionTier::Free,
             'subscription_expires_at' => null,
+            'revenuecat_app_user_id' => null,
         ];
     }
 
@@ -53,6 +59,22 @@ final class ProfileFactory extends Factory
         return $this->state(fn (array $attributes): array => [
             'is_public_profile' => false,
             'default_visibility' => ProfileVisibility::Private,
+        ]);
+    }
+
+    public function subscribed(SubscriptionTier $tier = SubscriptionTier::Ascendente): self
+    {
+        return $this->state(fn (array $attributes): array => [
+            'subscription_tier' => $tier,
+            'subscription_expires_at' => now()->addMonth(),
+        ]);
+    }
+
+    public function expiredSubscription(SubscriptionTier $tier = SubscriptionTier::Ascendente): self
+    {
+        return $this->state(fn (array $attributes): array => [
+            'subscription_tier' => $tier,
+            'subscription_expires_at' => now()->subDay(),
         ]);
     }
 }

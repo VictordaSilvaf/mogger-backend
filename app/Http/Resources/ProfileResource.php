@@ -35,7 +35,14 @@ final class ProfileResource extends JsonResource
             'xp' => $this->xp,
             'level' => $this->level,
             'aura_tier' => $this->aura_tier->value,
+            'total_aura' => $this->total_aura,
+            'measurements' => $this->measurements,
+            'best_tier_id' => $this->best_tier_id?->value,
+            'streak_days' => $this->streak_days,
+            'last_measure_date' => $this->last_measure_date?->toDateString(),
             'subscription_tier' => $this->subscription_tier->value,
+            'subscription_expires_at' => $this->subscription_expires_at,
+            'revenuecat_app_user_id' => $this->revenuecat_app_user_id,
         ];
     }
 }

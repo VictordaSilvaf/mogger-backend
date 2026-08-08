@@ -12,7 +12,7 @@ it('shows public profiles to guests', function (): void {
         'is_public_profile' => true,
     ]);
 
-    $profile = (new FindVisibleProfile)('ADA', null);
+    $profile = app(FindVisibleProfile::class)('ADA', null);
 
     expect($profile->username)->toBe('ada');
 });
@@ -22,6 +22,6 @@ it('hides private profiles from guests', function (): void {
         'username' => 'secret',
     ]);
 
-    expect(fn (): Profile => (new FindVisibleProfile)('secret', null))
+    expect(fn (): Profile => app(FindVisibleProfile::class)('secret', null))
         ->toThrow(NotFoundHttpException::class);
 });

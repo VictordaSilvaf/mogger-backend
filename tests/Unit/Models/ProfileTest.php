@@ -26,6 +26,12 @@ test('to array', function (): void {
             'subscription_expires_at',
             'created_at',
             'updated_at',
+            'total_aura',
+            'measurements',
+            'best_tier_id',
+            'streak_days',
+            'last_measure_date',
+            'revenuecat_app_user_id',
         ]);
 });
 

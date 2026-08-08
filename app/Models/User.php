@@ -10,6 +10,7 @@ use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -49,6 +50,78 @@ final class User extends Authenticatable implements HasApiTokensContract, MustVe
     public function profile(): HasOne
     {
         return $this->hasOne(Profile::class);
+    }
+
+    /**
+     * @return HasMany<VideoAnalysis, $this>
+     */
+    public function analyses(): HasMany
+    {
+        return $this->hasMany(VideoAnalysis::class);
+    }
+
+    /**
+     * @return HasMany<DevicePushToken, $this>
+     */
+    public function pushTokens(): HasMany
+    {
+        return $this->hasMany(DevicePushToken::class);
+    }
+
+    /**
+     * @return HasMany<Follow, $this>
+     */
+    public function following(): HasMany
+    {
+        return $this->hasMany(Follow::class, 'follower_id');
+    }
+
+    /**
+     * @return HasMany<Follow, $this>
+     */
+    public function followers(): HasMany
+    {
+        return $this->hasMany(Follow::class, 'following_id');
+    }
+
+    /**
+     * @return HasMany<UserBlock, $this>
+     */
+    public function blocks(): HasMany
+    {
+        return $this->hasMany(UserBlock::class, 'blocker_id');
+    }
+
+    /**
+     * @return HasMany<SocialNotification, $this>
+     */
+    public function socialNotifications(): HasMany
+    {
+        return $this->hasMany(SocialNotification::class, 'recipient_id');
+    }
+
+    /**
+     * @return HasMany<Challenge, $this>
+     */
+    public function createdChallenges(): HasMany
+    {
+        return $this->hasMany(Challenge::class, 'created_by');
+    }
+
+    /**
+     * @return HasMany<ChallengeParticipant, $this>
+     */
+    public function challengeParticipations(): HasMany
+    {
+        return $this->hasMany(ChallengeParticipant::class);
+    }
+
+    /**
+     * @return HasMany<ChallengeEntry, $this>
+     */
+    public function challengeEntries(): HasMany
+    {
+        return $this->hasMany(ChallengeEntry::class);
     }
 
     /**

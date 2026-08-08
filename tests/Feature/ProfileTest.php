@@ -27,7 +27,14 @@ it('returns the authenticated user profile', function (): void {
         ->assertSuccessful()
         ->assertJsonPath('data.username', 'ada')
         ->assertJsonPath('data.display_name', 'Ada Lovelace')
-        ->assertJsonPath('data.avatar_url', null);
+        ->assertJsonPath('data.avatar_url', null)
+        ->assertJsonPath('data.total_aura', 0)
+        ->assertJsonPath('data.measurements', 0)
+        ->assertJsonPath('data.best_tier_id', null)
+        ->assertJsonPath('data.streak_days', 0)
+        ->assertJsonPath('data.last_measure_date', null)
+        ->assertJsonPath('data.subscription_expires_at', null)
+        ->assertJsonPath('data.revenuecat_app_user_id', null);
 });
 
 it('creates a profile for the authenticated user', function (): void {

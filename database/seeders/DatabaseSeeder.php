@@ -11,5 +11,6 @@ final class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->call(AppVersionPolicySeeder::class);
+        $this->call(ChallengeSeeder::class);
     }
 }
