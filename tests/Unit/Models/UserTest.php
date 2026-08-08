@@ -17,3 +17,10 @@ test('to array', function (): void {
             'updated_at',
         ]);
 });
+
+it('can be created with a profile', function (): void {
+    $user = User::factory()->withProfile()->create();
+
+    expect($user->profile)->not->toBeNull()
+        ->and($user->profile?->user_id)->toBe($user->id);
+});

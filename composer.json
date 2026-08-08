@@ -12,6 +12,8 @@
         "php": "^8.5.0",
         "laravel/framework": "^13.24.0",
         "laravel/horizon": "^5.48",
+        "laravel/sanctum": "^4.3",
+        "league/flysystem-aws-s3-v3": "^3.35",
         "nunomaduro/essentials": "^1.2.0"
     },
     "require-dev": {
