@@ -42,13 +42,44 @@ composer test
 - `composer test:types` — PHPStan (max)
 - `composer test:lint` — Pint + Rector + frontend format check
 
-## Production
+## Production (Docker)
+
+1. Copy the production env template and fill secrets:
 
 ```bash
-DB_PASSWORD='…' RUN_MIGRATIONS=true composer docker:prod
+cp .env.production.example .env
+php artisan key:generate --show   # paste into APP_KEY=
 ```
 
-Runs FrankenPHP, Horizon, scheduler, Postgres, and Redis.
+Required at minimum: `APP_KEY`, `DB_PASSWORD`, and (with the default AI driver) `OPENAI_API_KEY`.  
+For media uploads set R2 (`MEDIA_DISK=r2`) or another S3-compatible disk.
+
+2. Build and start FrankenPHP + Horizon + scheduler + Postgres + Redis:
+
+```bash
+RUN_MIGRATIONS=true composer docker:prod
+```
+
+Equivalent:
+
+```bash
+docker compose -f docker-compose.prod.yml up --build -d
+```
+
+3. Verify:
+
+```bash
+curl -fsS "http://localhost:${APP_PORT:-80}/up"
+curl -fsS "http://localhost:${APP_PORT:-80}/api/v1/health"
+docker compose -f docker-compose.prod.yml ps
+```
+
+Notes:
+
+- Migrations run only in the `app` container (`CONTAINER_ROLE=app`) when `RUN_MIGRATIONS=true`
+- Postgres/Redis ports are not published
+- Image includes `ffmpeg` for future frame extraction
+- Default aura driver in compose is `openai` (`MOGGER_AURA_AI_DRIVER`)
 
 ## Stack
 

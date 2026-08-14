@@ -33,7 +33,10 @@ FROM dunglas/frankenphp:1-php8.5 AS base
 WORKDIR /app
 
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends curl \
+    && apt-get install -y --no-install-recommends \
+        curl \
+        ffmpeg \
+        procps \
     && install-php-extensions \
         pcntl \
         posix \
