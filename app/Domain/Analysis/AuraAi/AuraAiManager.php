@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Domain\Analysis\AuraAi;
 
 use App\Domain\Analysis\AuraAi\Drivers\HttpAuraAiDriver;
+use App\Domain\Analysis\AuraAi\Drivers\OpenAiAuraAiDriver;
 use App\Domain\Analysis\AuraAi\Drivers\StubAuraAiDriver;
 use App\Domain\Analysis\Contracts\AnalyzesAura;
 use Illuminate\Support\Manager;
@@ -32,6 +33,11 @@ final class AuraAiManager extends Manager
         return $this->container->make(HttpAuraAiDriver::class);
     }
 
+    protected function createOpenaiDriver(): AnalyzesAura
+    {
+        return $this->container->make(OpenAiAuraAiDriver::class);
+    }
+
     protected function createDriver($driver): AnalyzesAura
     {
         try {
@@ -41,7 +47,7 @@ final class AuraAiManager extends Manager
             return $instance;
         } catch (InvalidArgumentException $exception) {
             throw new InvalidArgumentException(
-                "Aura AI driver [{$driver}] is not supported. Supported drivers: stub, http.",
+                "Aura AI driver [{$driver}] is not supported. Supported drivers: stub, http, openai.",
                 previous: $exception,
             );
         }

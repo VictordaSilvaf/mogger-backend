@@ -39,11 +39,10 @@ return [
     |
     | ai_driver selects the AnalyzesAura implementation. Built-ins:
     | - stub: deterministic-ish local heuristic (default for local/tests)
-    | - http: POST prepared video context to an external AI service and map
-    |         the JSON response into tier/score/metrics
+    | - http: POST prepared video context to an external AI service
+    | - openai: OpenAI Chat Completions + structured outputs (vision when images exist)
     |
-    | Swap AI by changing MOGGER_AURA_AI_DRIVER (and http.url when using http).
-    | Custom drivers can be added on AuraAiManager without touching the job.
+    | Swap AI by changing MOGGER_AURA_AI_DRIVER without touching the job.
     |
     */
     'analysis' => [
@@ -55,6 +54,12 @@ return [
                 'url' => (string) env('MOGGER_AURA_AI_HTTP_URL', ''),
                 'token' => (string) env('MOGGER_AURA_AI_HTTP_TOKEN', ''),
                 'timeout' => (int) env('MOGGER_AURA_AI_HTTP_TIMEOUT', 90),
+            ],
+            'openai' => [
+                'base_url' => (string) env('OPENAI_BASE_URL', 'https://api.openai.com/v1'),
+                'model' => (string) env('MOGGER_AURA_AI_OPENAI_MODEL', 'gpt-4o'),
+                'timeout' => (int) env('MOGGER_AURA_AI_OPENAI_TIMEOUT', 90),
+                'max_images' => (int) env('MOGGER_AURA_AI_OPENAI_MAX_IMAGES', 8),
             ],
         ],
     ],

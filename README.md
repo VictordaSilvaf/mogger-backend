@@ -56,4 +56,4 @@ Runs FrankenPHP, Horizon, scheduler, Postgres, and Redis.
 - Postgres 17 + Redis 7
 - Horizon queues: `high`, `analysis`, `push`, `default`
 - Pest 5
-- Aura AI drivers: `MOGGER_AURA_AI_DRIVER=stub|http` (swap without changing the job)
+- Aura AI drivers: `MOGGER_AURA_AI_DRIVER=stub|http|openai` (swap without changing the job)

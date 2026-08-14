@@ -45,7 +45,7 @@ it('maps a successful http ai response into aura inference', function (): void {
         steps: [],
     );
 
-    $inference = (new HttpAuraAiDriver)->analyze($analysis, $media);
+    $inference = app(HttpAuraAiDriver::class)->analyze($analysis, $media);
 
     expect($inference->tier)->toBe(AuraTier::Rara)
         ->and($inference->score)->toBe(220)
@@ -77,7 +77,7 @@ it('fails when the http ai endpoint is not configured', function (): void {
         steps: [],
     );
 
-    expect(fn () => (new HttpAuraAiDriver)->analyze($analysis, $media))
+    expect(fn () => app(HttpAuraAiDriver::class)->analyze($analysis, $media))
         ->toThrow(RuntimeException::class, 'HTTP aura AI driver requires');
 });
 
@@ -101,6 +101,6 @@ it('fails when the http ai endpoint returns an error status', function (): void 
         steps: [],
     );
 
-    expect(fn () => (new HttpAuraAiDriver)->analyze($analysis, $media))
+    expect(fn () => app(HttpAuraAiDriver::class)->analyze($analysis, $media))
         ->toThrow(RuntimeException::class, 'status 503');
 });
