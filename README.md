@@ -15,6 +15,7 @@ docker compose up --build
 
 App: [http://localhost:8080](http://localhost:8080)  
 Health: [http://localhost:8080/api/v1/health](http://localhost:8080/api/v1/health) → `{ "ok": true }`  
+Swagger: [http://localhost:8080/api/documentation](http://localhost:8080/api/documentation)  
 Horizon (local only): [http://localhost:8080/horizon](http://localhost:8080/horizon)  
 Mailpit: [http://localhost:8025](http://localhost:8025)
 
