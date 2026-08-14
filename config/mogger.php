@@ -32,6 +32,33 @@ return [
         'get_ttl_seconds' => (int) env('MOGGER_PRESIGN_GET_TTL', 900),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Video aura analysis
+    |--------------------------------------------------------------------------
+    |
+    | ai_driver selects the AnalyzesAura implementation. Built-ins:
+    | - stub: deterministic-ish local heuristic (default for local/tests)
+    | - http: POST prepared video context to an external AI service and map
+    |         the JSON response into tier/score/metrics
+    |
+    | Swap AI by changing MOGGER_AURA_AI_DRIVER (and http.url when using http).
+    | Custom drivers can be added on AuraAiManager without touching the job.
+    |
+    */
+    'analysis' => [
+        'ai_driver' => (string) env('MOGGER_AURA_AI_DRIVER', 'stub'),
+        'job_timeout' => (int) env('MOGGER_ANALYSIS_JOB_TIMEOUT', 120),
+        'drivers' => [
+            'stub' => [],
+            'http' => [
+                'url' => (string) env('MOGGER_AURA_AI_HTTP_URL', ''),
+                'token' => (string) env('MOGGER_AURA_AI_HTTP_TOKEN', ''),
+                'timeout' => (int) env('MOGGER_AURA_AI_HTTP_TIMEOUT', 90),
+            ],
+        ],
+    ],
+
     'thumbnails' => [
         'sm' => 160,
         'md' => 480,
