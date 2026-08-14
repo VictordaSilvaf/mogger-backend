@@ -32,6 +32,38 @@ return [
         'get_ttl_seconds' => (int) env('MOGGER_PRESIGN_GET_TTL', 900),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Video aura analysis
+    |--------------------------------------------------------------------------
+    |
+    | ai_driver selects the AnalyzesAura implementation. Built-ins:
+    | - stub: deterministic-ish local heuristic (default for local/tests)
+    | - http: POST prepared video context to an external AI service
+    | - openai: OpenAI Chat Completions + structured outputs (vision when images exist)
+    |
+    | Swap AI by changing MOGGER_AURA_AI_DRIVER without touching the job.
+    |
+    */
+    'analysis' => [
+        'ai_driver' => (string) env('MOGGER_AURA_AI_DRIVER', 'stub'),
+        'job_timeout' => (int) env('MOGGER_ANALYSIS_JOB_TIMEOUT', 120),
+        'drivers' => [
+            'stub' => [],
+            'http' => [
+                'url' => (string) env('MOGGER_AURA_AI_HTTP_URL', ''),
+                'token' => (string) env('MOGGER_AURA_AI_HTTP_TOKEN', ''),
+                'timeout' => (int) env('MOGGER_AURA_AI_HTTP_TIMEOUT', 90),
+            ],
+            'openai' => [
+                'base_url' => (string) env('OPENAI_BASE_URL', 'https://api.openai.com/v1'),
+                'model' => (string) env('MOGGER_AURA_AI_OPENAI_MODEL', 'gpt-4o'),
+                'timeout' => (int) env('MOGGER_AURA_AI_OPENAI_TIMEOUT', 90),
+                'max_images' => (int) env('MOGGER_AURA_AI_OPENAI_MAX_IMAGES', 8),
+            ],
+        ],
+    ],
+
     'thumbnails' => [
         'sm' => 160,
         'md' => 480,

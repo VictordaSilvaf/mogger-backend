@@ -22,11 +22,17 @@ final class ProcessAuraAnalysisJob implements ShouldQueue
 
     public int $tries = 1;
 
-    public int $timeout = 60;
+    public int $timeout = 120;
 
     public function __construct(public VideoAnalysis $analysis)
     {
         $this->onQueue('analysis');
+
+        $timeout = config('mogger.analysis.job_timeout');
+
+        if (is_numeric($timeout) && (int) $timeout > 0) {
+            $this->timeout = (int) $timeout;
+        }
     }
 
     public function handle(ComputesAura $computeAura, ApplyAnalysisRewards $applyAnalysisRewards): void

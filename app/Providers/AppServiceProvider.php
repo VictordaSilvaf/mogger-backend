@@ -4,10 +4,14 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
-use App\Domain\Analysis\Actions\ComputeAuraStub;
+use App\Domain\Analysis\Actions\ProcessVideoAura;
+use App\Domain\Analysis\AuraAi\AuraAiManager;
+use App\Domain\Analysis\Contracts\AnalyzesAura;
 use App\Domain\Analysis\Contracts\ComputesAura;
+use App\Domain\Analysis\Contracts\PreparesVideoForAnalysis;
 use App\Domain\Analysis\Contracts\SignsObjectStorage;
 use App\Domain\Analysis\Events\AnalysisQueued;
+use App\Domain\Analysis\Media\StubVideoMediaPreparer;
 use App\Domain\Analysis\ObjectStorage\LocalObjectStorageSigner;
 use App\Domain\Analysis\ObjectStorage\S3ObjectStorageSigner;
 use App\Listeners\QueueAuraAnalysis;
@@ -29,7 +33,10 @@ final class AppServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        $this->app->singleton(ComputesAura::class, ComputeAuraStub::class);
+        $this->app->singleton(AuraAiManager::class);
+        $this->app->singleton(PreparesVideoForAnalysis::class, StubVideoMediaPreparer::class);
+        $this->app->singleton(AnalyzesAura::class, fn (): AnalyzesAura => $this->app->make(AuraAiManager::class)->driver());
+        $this->app->singleton(ComputesAura::class, ProcessVideoAura::class);
 
         $this->app->singleton(SignsObjectStorage::class, function (): SignsObjectStorage {
             $disk = config('filesystems.media');
